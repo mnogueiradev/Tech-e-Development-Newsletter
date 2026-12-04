@@ -1,6 +1,7 @@
 const { isLegacyNews, legacyNewsSql, isMissingDiscoveryTable, getNewsOriginRows } = require('../services/editorial/legacyNewsPolicy');
 const { isTechnologyNews } = require('../services/technologyNewsFilter');
 const { classifyAdvertisement } = require('../services/adDetector');
+const { findRepeatedPerson } = require('../services/selection/personDetector');
 
 class SelectionRepository {
     constructor(pool) {
@@ -42,6 +43,14 @@ class SelectionRepository {
                 const error = new Error('Seleção bloqueada: todas as notícias precisam ter conteúdo claramente relacionado à tecnologia.');
                 error.code = 'OFF_TOPIC_NEWS_BLOCKED';
                 error.blockedNewsIds = offTopicRows.map(row => Number(row.id));
+                throw error;
+            }
+            const repeatedPerson = findRepeatedPerson(verifiedRows);
+            if (repeatedPerson) {
+                const error = new Error(`Seleção bloqueada: ${repeatedPerson.person} já aparece em outra notícia da edição.`);
+                error.code = 'REPEATED_PERSON_CONTENT_BLOCKED';
+                error.blockedNewsIds = [repeatedPerson.firstNewsId, repeatedPerson.repeatedNewsId]
+                    .filter(id => Number.isInteger(id) && id > 0);
                 throw error;
             }
 

@@ -1170,12 +1170,13 @@ async function getNewsletterItems(topic) {
 
     const removedCount = stats.excludedByTechnology + stats.excludedByLegacyOrigin +
         stats.excludedByAdvertisement + stats.excludedByHistory + stats.excludedByCategory +
-        stats.excludedAsDuplicate;
+        stats.excludedByPerson + stats.excludedAsDuplicate;
     console.log(
         `[NEWSLETTER] Filtro removeu ${removedCount} notícia(s) ` +
         `(tecnologia: ${stats.excludedByTechnology}, origem: ${stats.excludedByLegacyOrigin}, ` +
         `anúncio: ${stats.excludedByAdvertisement}, repetida: ${stats.excludedByHistory}, ` +
-        `fora do tópico: ${stats.excludedByCategory}, duplicata: ${stats.excludedAsDuplicate}); ` +
+        `pessoa já repetida: ${stats.excludedByPerson}, fora do tópico: ${stats.excludedByCategory}, ` +
+        `duplicata: ${stats.excludedAsDuplicate}); ` +
         `${stats.replacements} substituição(ões) válida(s), ` +
         `${stats.diversityFallbackItems} após relaxar limites de diversidade; edição final: ${items.length}/9.`
     );
@@ -1197,6 +1198,7 @@ async function getNewsletterItems(topic) {
 
 async function processAndSendNewsletter(tz = null) {
     console.log(`Iniciando processamento da newsletter diária${tz ? ` para o fuso ${tz}` : ''}...`);
+    const { extractPersonEntities } = require('./services/selection/personDetector');
 
     // Resumo do envio — sempre retornado ao final (nunca relança exceção)
     const resumo = { sent: 0, failed: 0, topics: [], errors: [] };
@@ -1293,9 +1295,16 @@ async function processAndSendNewsletter(tz = null) {
                         const downvotedIds = new Set((profile.downvotedNewsIds || []).map(Number));
                         const personalizedItems = formatNewsletterItems(personalizedSelection);
                         const personalizedIds = new Set(personalizedItems.map(item => Number(item.id)));
-                        const alternatives = sharedNews.filter(item =>
-                            !personalizedIds.has(Number(item.id)) && !downvotedIds.has(Number(item.id))
-                        );
+                        const selectedPeople = new Set(personalizedItems.flatMap(item =>
+                            extractPersonEntities(item).map(person => person.key)
+                        ));
+                        const alternatives = sharedNews.filter(item => {
+                            if (personalizedIds.has(Number(item.id)) || downvotedIds.has(Number(item.id))) return false;
+                            const people = extractPersonEntities(item);
+                            if (people.some(person => selectedPeople.has(person.key))) return false;
+                            people.forEach(person => selectedPeople.add(person.key));
+                            return true;
+                        });
                         const completedPersonalization = [...personalizedItems, ...alternatives].slice(0, requiredNewsCount);
 
                         if (completedPersonalization.length === requiredNewsCount) {

@@ -2,6 +2,7 @@ const RESEND_API_URL = 'https://api.resend.com/emails';
 const { isBraveDiscovered, getNewsOriginRows } = require('./editorial/legacyNewsPolicy');
 const { isTechnologyNews } = require('./technologyNewsFilter');
 const { classifyAdvertisement } = require('./adDetector');
+const { findRepeatedPerson } = require('./selection/personDetector');
 
 // Respeita o rate limit do Resend (10 req/s): até 3 tentativas em caso de 429
 const MAX_ATTEMPTS = 3;
@@ -138,6 +139,14 @@ async function sendLegacyNewsletterEmail({ pool, newsItems, to, subject, html, t
             const error = new Error('Envio legado bloqueado: notícia sem relevância tecnológica confirmada.');
             error.code = 'OFF_TOPIC_NEWS_BLOCKED';
             error.blockedNewsIds = offTopicItems.map(item => Number(item.id));
+            throw error;
+        }
+        const repeatedPerson = findRepeatedPerson(rows);
+        if (repeatedPerson) {
+            const error = new Error(`Envio legado bloqueado: ${repeatedPerson.person} aparece em mais de uma notícia da edição.`);
+            error.code = 'REPEATED_PERSON_CONTENT_BLOCKED';
+            error.blockedNewsIds = [repeatedPerson.firstNewsId, repeatedPerson.repeatedNewsId]
+                .filter(id => Number.isInteger(id) && id > 0);
             throw error;
         }
     }

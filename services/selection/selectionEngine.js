@@ -6,6 +6,7 @@ const NewsletterHistoryRepository = require('../../repositories/newsletterHistor
 const { classifyAdvertisement } = require('../adDetector');
 const { isLegacyNews } = require('../editorial/legacyNewsPolicy');
 const { isTechnologyNews } = require('../technologyNewsFilter');
+const { extractPersonEntities } = require('./personDetector');
 
 class SelectionEngine {
     constructor(pool) {
@@ -138,6 +139,7 @@ class SelectionEngine {
             excludedByTechnology: 0,
             excludedByLegacyOrigin: 0,
             excludedByAdvertisement: 0,
+            excludedByPerson: 0,
             excludedByHistory: 0,
             excludedByCategory: 0,
             excludedAsDuplicate: 0,
@@ -147,6 +149,10 @@ class SelectionEngine {
         };
         const validItems = [];
         const selectedIds = new Set();
+        const existingNewsIds = new Set((existingItems || [])
+            .map(item => Number(item?.id || item?.news_id))
+            .filter(id => Number.isInteger(id) && id > 0));
+        const selectedPeople = new Set();
 
         for (const item of existingItems || []) {
             const id = Number(item?.id || item?.news_id);
@@ -170,6 +176,11 @@ class SelectionEngine {
                 stats.excludedByCategory++;
                 continue;
             }
+            const people = extractPersonEntities(item);
+            if (people.some(person => selectedPeople.has(person.key))) {
+                stats.excludedByPerson++;
+                continue;
+            }
             if (Number.isFinite(id) && selectedIds.has(id)) {
                 stats.excludedAsDuplicate++;
                 continue;
@@ -177,6 +188,7 @@ class SelectionEngine {
 
             validItems.push(item);
             if (Number.isFinite(id)) selectedIds.add(id);
+            people.forEach(person => selectedPeople.add(person.key));
             if (validItems.length >= requestedCount) break;
         }
 
@@ -184,7 +196,7 @@ class SelectionEngine {
             return { items: validItems.slice(0, requestedCount), stats };
         }
 
-        const excludedCandidateIds = new Set([...excludedIds, ...selectedIds]);
+        const excludedCandidateIds = new Set([...excludedIds, ...existingNewsIds, ...selectedIds]);
         const candidateLimit = 2000;
         const candidates = await this.newsRepo.getTopNews(candidateLimit, [...excludedCandidateIds]);
         const rankedCandidates = [];
@@ -223,15 +235,22 @@ class SelectionEngine {
         // filtros de tecnologia, origem, anúncios, categoria e histórico seguem ativos.
         if (items.length < requestedCount) {
             const completedIds = new Set(items.map(item => Number(item.id || item.news_id)).filter(Number.isFinite));
+            const completedPeople = new Set(items.flatMap(item => extractPersonEntities(item).map(person => person.key)));
             for (const candidate of rankedCandidates) {
                 if (items.length >= requestedCount) break;
                 const id = Number(candidate.news?.id || candidate.news?.news_id);
                 if (Number.isFinite(id) && completedIds.has(id)) continue;
+                const people = extractPersonEntities(candidate.news);
+                if (people.some(person => completedPeople.has(person.key))) {
+                    stats.excludedByPerson++;
+                    continue;
+                }
                 items.push({
                     ...candidate.news,
                     selectionReason: 'Complemento tecnológico após aplicação dos filtros de conteúdo.'
                 });
                 if (Number.isFinite(id)) completedIds.add(id);
+                people.forEach(person => completedPeople.add(person.key));
                 stats.diversityFallbackItems++;
             }
         }

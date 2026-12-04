@@ -2,6 +2,7 @@ const config = require('../../config/selectionConfig');
 const SimilarityGrouper = require('./similarityGrouper');
 const { getPrimaryOrganization } = require('./organizationDetector');
 const { classifyArticle } = require('../categoryClassifier');
+const { extractPersonEntities } = require('./personDetector');
 
 const CATEGORY_ALIASES = {
     ia: ['ia', 'ai', 'artificial intelligence', 'machine learning', 'inteligencia artificial', 'inteligência artificial'],
@@ -38,6 +39,7 @@ class EditorialRules {
     constructor() {
         this.selectedSourcesCount = {};
         this.selectedNews = [];
+        this.selectedPeople = new Map();
     }
 
     /**
@@ -48,6 +50,7 @@ class EditorialRules {
         this.selectedCategoriesCount = {};
         this.selectedOrganizationsCount = {};
         this.selectedNews = [];
+        this.selectedPeople = new Map();
         this.maxPerOrganizationOverride = Number.isInteger(maxPerOrganizationOverride) && maxPerOrganizationOverride > 0
             ? maxPerOrganizationOverride
             : null;
@@ -58,6 +61,14 @@ class EditorialRules {
      * Retorna { passed: boolean, reason: string }
      */
     evaluate(news, sourceLimit = config.limits.maxPerSource) {
+        const repeatedPerson = extractPersonEntities(news).find(person => this.selectedPeople.has(person.key));
+        if (repeatedPerson) {
+            return {
+                passed: false,
+                reason: `Rejeitada: ${repeatedPerson.name} já aparece em outra notícia da edição.`
+            };
+        }
+
         // Regra 1: Diversidade de Fontes (Max por fonte)
         const sourceName = news.source_name || 'Desconhecido';
         const sourceCount = this.selectedSourcesCount[sourceName] || 0;
@@ -158,6 +169,7 @@ class EditorialRules {
         if (organization) {
             this.selectedOrganizationsCount[organization] = (this.selectedOrganizationsCount[organization] || 0) + 1;
         }
+        extractPersonEntities(news).forEach(person => this.selectedPeople.set(person.key, person.name));
         this.selectedNews.push(news);
     }
 }
