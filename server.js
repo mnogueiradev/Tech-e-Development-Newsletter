@@ -1115,7 +1115,7 @@ function formatNewsletterItems(items) {
     }));
 }
 
-function normalizeEmailImageUrl(value) {
+function normalizeEmailImageUrl(value, articleUrl = null) {
     if (!value || typeof value !== 'string' || !value.trim()) return null;
 
     try {
@@ -1124,31 +1124,41 @@ function normalizeEmailImageUrl(value) {
 
         const publicBaseUrl = process.env.PUBLIC_URL || 'https://techndevn.com';
         const baseUrl = `${publicBaseUrl.replace(/\/+$/, '')}/`;
-        const imageUrl = new URL(candidate, baseUrl);
-
-        if (imageUrl.protocol === 'http:') imageUrl.protocol = 'https:';
-        if (imageUrl.protocol !== 'https:') return null;
-        return imageUrl.href;
+        return ImageExtractor.normalizeHttpsUrl(candidate, articleUrl || baseUrl);
     } catch (error) {
         return null;
     }
 }
 
-async function prepareNewsletterImages(items, validationCache = new Map()) {
+async function prepareNewsletterImages(items, validationCache = new Map(), pageImageCache = new Map()) {
     return Promise.all((items || []).map(async item => {
-        const imageUrl = normalizeEmailImageUrl(item.image);
-        if (!imageUrl) return { ...item, image: null };
+        const articleUrl = /^https?:\/\//i.test(String(item.link || '').trim())
+            ? ImageExtractor.normalizeHttpsUrl(item.link)
+            : null;
+        const imageUrl = normalizeEmailImageUrl(item.image, articleUrl);
+        if (imageUrl) {
+            if (!validationCache.has(imageUrl)) {
+                validationCache.set(imageUrl, ImageExtractor.isValidImageUrl(imageUrl));
+            }
 
-        if (!validationCache.has(imageUrl)) {
-            validationCache.set(imageUrl, ImageExtractor.isValidImageUrl(imageUrl));
+            if (await validationCache.get(imageUrl)) return { ...item, image: imageUrl };
+            console.warn(`[NEWSLETTER] Imagem salva indisponível; buscando imagem no artigo: ${item.title}`);
         }
 
-        const isAvailable = await validationCache.get(imageUrl);
-        if (!isAvailable) {
-            console.warn(`[NEWSLETTER] Miniatura indisponível ou incompatível; imagem omitida: ${imageUrl}`);
+        if (!articleUrl) {
+            throw new Error(`Não foi possível encontrar a imagem da notícia e o link do artigo é inválido: ${item.title}`);
         }
 
-        return { ...item, image: isAvailable ? imageUrl : null };
+        if (!pageImageCache.has(articleUrl)) {
+            pageImageCache.set(articleUrl, ImageExtractor.getBestThumbnail(null, articleUrl));
+        }
+        const recoveredImage = await pageImageCache.get(articleUrl);
+        if (!recoveredImage) {
+            throw new Error(`Não foi possível recuperar uma imagem ilustrativa do artigo: ${item.title}`);
+        }
+
+        console.log(`[NEWSLETTER] Imagem recuperada da página do artigo: ${item.title}`);
+        return { ...item, image: recoveredImage };
     }));
 }
 
@@ -1262,6 +1272,7 @@ async function processAndSendNewsletter(tz = null) {
                 // Cada notícia é traduzida uma vez por lote, mesmo quando aparece em várias edições pessoais.
                 const translationCache = new Map();
                 const imageValidationCache = new Map();
+                const articleImageCache = new Map();
                 const translateForEdition = async (items) => {
                     const translated = [];
                     for (const item of items) {
@@ -1330,7 +1341,7 @@ async function processAndSendNewsletter(tz = null) {
                         continue;
                     }
 
-                    const emailNews = await prepareNewsletterImages(recipientNews, imageValidationCache);
+                    const emailNews = await prepareNewsletterImages(recipientNews, imageValidationCache, articleImageCache);
 
                     // Registra cada edição pessoal antes do envio para impedir repetição
                     // no próximo dia, inclusive quando houver falha parcial no lote.
