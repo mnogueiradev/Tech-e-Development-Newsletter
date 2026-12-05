@@ -1,42 +1,8 @@
+/* Hallmark · shape: Index-First · genre: editorial · theme: Newsprint (deal 2/3, seed technology-newsletter-issue-archive-0467·13ade86d·2026-12-05·r0) · redesign: full
+ * hero: Stage · nav: masthead · footer: index columns · imagery: product · signature: the nine-story technology issue
+ * axes: dark/grotesk-sans/warm · posture: restrained · contrast: pass · fold: designed for 1280 × 800 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, the issue preview could compete with signup; its story head stays smaller than the action-led headline */
+/* Hallmark · dropped "Leitura de x min" · 46a names the estimate derived from article count */
 @import "tailwindcss";
-
-@theme {
-  --color-brand-dark: #0F1115;
-  --color-brand-card: #16181D;
-  --color-brand-border: #2A2F3D;
-  --color-brand-text: #F5F7FA;
-  --color-brand-muted: #A1A8B3;
-  --color-brand-accent: #F59E0B;
-  --color-brand-accent-hover: #D97706;
-  
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-}
-
-@layer base {
-  body {
-    background-color: var(--color-brand-dark);
-    color: var(--color-brand-text);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    line-height: 1.7;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    color: var(--color-brand-text);
-    line-height: 1.2;
-  }
-}
-
-@utility editorial-card {
-  background-color: var(--color-brand-card);
-  border: 1px solid var(--color-brand-border);
-  transition: transform 150ms ease, border-color 150ms ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-brand-muted);
-  }
-}
+@import "./tokens.css";
+@import "./base.css";

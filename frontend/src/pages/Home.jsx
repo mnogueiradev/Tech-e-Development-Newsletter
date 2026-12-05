@@ -1,15 +1,18 @@
-import Hero from '../components/Hero';
+import SiteHeader from '../components/layout/SiteHeader';
+import Hero, { HeroIssueContinuation } from '../components/Hero';
 import TodayEdition from '../components/TodayEdition';
 import Footer from '../components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col bg-brand-dark">
-      <div className="flex-1 relative z-10">
+    <div className="site-shell home-page">
+      <SiteHeader />
+      <main className="home-main">
         <Hero />
+        <HeroIssueContinuation />
         <TodayEdition />
-      </div>
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

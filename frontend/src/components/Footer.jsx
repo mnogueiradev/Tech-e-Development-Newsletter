@@ -1,19 +1,24 @@
+import { Link } from 'react-router-dom';
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
   return (
-    <footer className="border-t border-brand-border bg-brand-dark">
-      <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center">
-            <span className="text-lg font-heading font-bold text-white tracking-tight">
-              Techndevn
-            </span>
-          </div>
-          <p className="text-sm text-brand-muted">
-            &copy; {currentYear} Techndevn Newsletter.
-          </p>
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <div className="site-footer__masthead">
+          <Link to="/" className="site-footer__brand">
+            Techndevn
+          </Link>
+          <nav className="site-footer__nav" aria-label="Navegação do rodapé">
+            <Link to="/">Início</Link>
+            <Link to="/edicoes">Arquivo de edições</Link>
+            <Link to="/categoria">Categorias</Link>
+          </nav>
         </div>
+        <p className="site-footer__legal">
+          &copy; {currentYear} Techndevn Newsletter.
+        </p>
       </div>
     </footer>
   );

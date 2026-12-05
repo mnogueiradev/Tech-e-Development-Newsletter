@@ -5,22 +5,23 @@ import Editions from './pages/Editions';
 import EditionDetail from './pages/EditionDetail';
 import Categories from './pages/Categories';
 import CategoryDetail from './pages/CategoryDetail';
+import './App.css';
 
 function App() {
   return (
     <>
-      <Toaster 
+      <Toaster
         position="bottom-center"
         toastOptions={{
           style: {
-            background: '#1F2937',
-            color: '#fff',
-            border: '1px solid #374151'
+            background: 'var(--color-brand-card)',
+            color: 'var(--color-brand-text)',
+            border: '1px solid var(--color-brand-border)',
           },
           success: {
             iconTheme: {
-              primary: '#10B981',
-              secondary: '#fff',
+              primary: 'var(--color-brand-accent)',
+              secondary: 'var(--color-brand-dark)',
             },
           },
         }}

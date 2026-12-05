@@ -1,0 +1,13 @@
+{
+  "scanned": "2026-12-05",
+  "findings": {
+    "fonts": "Manrope display and Inter body, named in frontend/src/index.css:12-13",
+    "palette": "Named charcoal and amber tokens in frontend/src/index.css:4-10",
+    "motion": "CSS transitions and Tailwind utilities; no motion library",
+    "spacing": "Tailwind 4 default spacing scale",
+    "framework": "Vite 8, React 19, Tailwind 4 in frontend/package.json:6-32",
+    "imagery": "Supplied identity banner at visual_identity/Boletim Tech & Desenvolvimento.png, copied into frontend/src/assets for the issue preview; article images remain API sourced"
+  },
+  "preserve": ["Techndevn wordmark", "charcoal and amber palette", "Manrope and Inter", "existing route and API wiring", "all current page content and claims"],
+  "introduce": ["Newsprint-inspired ruled issue system adapted to the brand", "shared route navigation", "responsive editorial compositions", "focus, reduced-motion, and semantic token rules"]
+}

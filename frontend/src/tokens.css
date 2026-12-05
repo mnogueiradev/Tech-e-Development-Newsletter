@@ -1,0 +1,103 @@
+/* Hallmark · Newsprint adapted to the Techndevn brand · v2.0.0 */
+@theme {
+  --color-brand-dark: #0F1115;
+  --color-brand-card: #16181D;
+  --color-brand-border: #2A2F3D;
+  --color-brand-text: #F5F7FA;
+  --color-brand-muted: #A1A8B3;
+  --color-brand-accent: #F59E0B;
+  --color-brand-accent-hover: #D97706;
+  --color-brand-accent-ink: var(--color-brand-dark);
+  --color-error: #D65E5E;
+  --color-success: #72B99A;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading);
+  --font-body: var(--font-sans);
+  --font-outlier: var(--font-sans);
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-full: 0;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+}
+
+:root {
+  color-scheme: dark;
+  --color-paper: var(--color-brand-dark);
+  --color-paper-2: var(--color-brand-card);
+  --color-paper-3: color-mix(in oklab, var(--color-brand-card) 72%, var(--color-brand-text));
+  --color-ink: var(--color-brand-text);
+  --color-ink-2: var(--color-brand-muted);
+  --color-muted: var(--color-brand-muted);
+  --color-rule: var(--color-brand-border);
+  --color-rule-2: color-mix(in oklab, var(--color-brand-border) 58%, var(--color-brand-text));
+  --color-accent: var(--color-brand-accent);
+  --color-accent-ink: var(--color-brand-accent-ink);
+  --color-focus: var(--color-brand-accent);
+  --color-control-edge: var(--color-brand-muted);
+  --color-clear: transparent;
+
+  --radius-card: 0;
+  --radius-pill: 0;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.035em;
+  --display-weight: 800;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
