@@ -1,4 +1,4 @@
-/* Hallmark · Newsprint adapted to the Techndevn brand · v2.0.0 */
+/* Hallmark · Editorial adapted to the Techndevn brand · v2.0.0 */
 @theme {
   --color-brand-dark: #0F1115;
   --color-brand-card: #16181D;
@@ -8,8 +8,16 @@
   --color-brand-accent: #F59E0B;
   --color-brand-accent-hover: #D97706;
   --color-brand-accent-ink: var(--color-brand-dark);
-  --color-error: #D65E5E;
-  --color-success: #72B99A;
+  --color-brand-paper: #F5F1E8;
+  --color-brand-paper-white: #FFFEFA;
+  --color-brand-paper-shade: #EBE5DA;
+  --color-brand-ink-soft: #444B51;
+  --color-brand-ink-muted: #5C625F;
+  --color-brand-rule: #D8D1C4;
+  --color-brand-rule-strong: #8C8478;
+  --color-brand-accent-readable: #805000;
+  --color-error: #A93631;
+  --color-success: #34744C;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -33,24 +41,25 @@
 }
 
 :root {
-  color-scheme: dark;
-  --color-paper: var(--color-brand-dark);
-  --color-paper-2: var(--color-brand-card);
-  --color-paper-3: color-mix(in oklab, var(--color-brand-card) 72%, var(--color-brand-text));
-  --color-ink: var(--color-brand-text);
-  --color-ink-2: var(--color-brand-muted);
-  --color-muted: var(--color-brand-muted);
-  --color-rule: var(--color-brand-border);
-  --color-rule-2: color-mix(in oklab, var(--color-brand-border) 58%, var(--color-brand-text));
-  --color-accent: var(--color-brand-accent);
-  --color-accent-ink: var(--color-brand-accent-ink);
-  --color-focus: var(--color-brand-accent);
-  --color-control-edge: var(--color-brand-muted);
+  color-scheme: light;
+  --color-paper: var(--color-brand-paper);
+  --color-paper-2: var(--color-brand-paper-white);
+  --color-paper-3: var(--color-brand-paper-shade);
+  --color-ink: var(--color-brand-dark);
+  --color-ink-2: var(--color-brand-ink-soft);
+  --color-muted: var(--color-brand-ink-muted);
+  --color-rule: var(--color-brand-rule);
+  --color-rule-2: var(--color-brand-rule-strong);
+  --color-accent: var(--color-brand-accent-readable);
+  --color-accent-ink: var(--color-brand-paper-white);
+  --color-focus: var(--color-brand-dark);
+  --color-control-edge: var(--color-brand-rule-strong);
   --color-clear: transparent;
 
   --radius-card: 0;
   --radius-pill: 0;
   --rule-hair: 1px;
+  --rule-heavy: 4px;
   --shadow-card: none;
   --tracking-display: -0.035em;
   --display-weight: 800;

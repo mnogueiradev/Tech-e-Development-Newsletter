@@ -2,12 +2,12 @@
   "scanned": "2026-12-05",
   "findings": {
     "fonts": "Manrope display and Inter body, named in frontend/src/index.css:12-13",
-    "palette": "Named charcoal and amber tokens in frontend/src/index.css:4-10",
+    "palette": "Named charcoal, amber, Manrope and Inter tokens in frontend/src/tokens.css:3-19; new warm paper roles are semantic additions",
     "motion": "CSS transitions and Tailwind utilities; no motion library",
     "spacing": "Tailwind 4 default spacing scale",
     "framework": "Vite 8, React 19, Tailwind 4 in frontend/package.json:6-32",
-    "imagery": "A supplied identity banner exists at visual_identity/Boletim Tech & Desenvolvimento.png; the issue preview itself is the hero's product visual, while story images remain API sourced"
+    "imagery": "A supplied issue screenshot exists at public/screenshot3.png; article images remain API sourced through frontend/src/components/NewsCard.jsx:14-26; the user also supplied the current homepage capture",
   },
   "preserve": ["Techndevn wordmark", "charcoal and amber palette", "Manrope and Inter", "existing route and API wiring", "all current page content and claims"],
-  "introduce": ["Newsprint-inspired ruled issue system adapted to the brand", "shared route navigation", "responsive editorial compositions", "focus, reduced-motion, and semantic token rules"]
+  "introduce": ["Editorial warm-paper system adapted to the existing brand tokens", "project-supplied issue screenshot beside the signup form", "responsive news index rows with natural-color API images", "focus, reduced-motion, and semantic token rules"]
 }

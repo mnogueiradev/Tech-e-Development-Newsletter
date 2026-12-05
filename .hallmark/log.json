@@ -1,5 +1,31 @@
 [
  {
+  "shape": "Newsletter landing",
+  "theme": "editorial",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Stage",
+  "nav": "masthead",
+  "footer": "index columns",
+  "imagery": "project-supplied issue screenshot beside signup; natural-color article images from the existing API",
+  "photos": [],
+  "entry": "subscribe",
+  "fingerprint": "portuguese-technology-newsletter-authentic-dc58·13ade86d·2026-12-05·r0",
+  "sections": [
+   "Hero with project-supplied issue screenshot",
+   "Example issue rows",
+   "Today edition feed",
+   "Existing editions archive and category routes",
+   "Footer"
+  ],
+  "signature": "the supplied newsletter issue screenshot",
+  "waived": [],
+  "prompt": "Portuguese technology newsletter with an authentic daily issue preview, article archive and straightforward signup; warmer, more natural",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "date": "2026-12-05"
+ },
+ {
   "shape": "Index-First",
   "theme": "newsprint",
   "axes": "dark/grotesk-sans/warm",

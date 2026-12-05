@@ -1,5 +1,5 @@
 import SiteHeader from '../components/layout/SiteHeader';
-import Hero from '../components/Hero';
+import Hero, { IssueSample } from '../components/Hero';
 import TodayEdition from '../components/TodayEdition';
 import Footer from '../components/Footer';
 
@@ -9,6 +9,7 @@ export default function Home() {
       <SiteHeader />
       <main className="home-main">
         <Hero />
+        <IssueSample />
         <TodayEdition />
       </main>
       <Footer />

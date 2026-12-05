@@ -1,7 +1,7 @@
-/* Hallmark · shape: Index-First · genre: editorial · theme: Newsprint (deal 2/3, seed technology-newsletter-issue-archive-0467·13ade86d·2026-12-05·r0) · redesign: full
- * hero: Stage · nav: masthead · footer: index columns · imagery: product · signature: the nine-story technology issue
- * axes: dark/grotesk-sans/warm · posture: restrained · contrast: pass · fold: designed for 1280 × 800 · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, the issue preview could compete with signup; its story head stays smaller than the action-led headline */
+/* Hallmark · shape: Newsletter landing · genre: editorial · theme: Editorial (deal 2/3, seed portuguese-technology-newsletter-authentic-dc58·13ade86d·2026-12-05·r0) · redesign: full
+ * draw: b4cf7b · hero: Stage · nav: masthead · footer: index columns · imagery: supplied issue screenshot and API photos · signature: the project issue preview
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: designed for 1280 × 800 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, the supplied issue image could pull focus from signup; the five-to-seven split keeps the form first */
 /* Hallmark · dropped "Leitura de x min" · 46a names the estimate derived from article count */
 
 .site-shell {
@@ -77,10 +77,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-brand-accent);
   padding: 0 var(--space-lg);
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-brand-accent);
+  color: var(--color-brand-dark);
   cursor: pointer;
   font-family: var(--font-display);
   font-size: var(--text-sm);
@@ -96,7 +96,7 @@
 .button-primary:hover {
   border-color: var(--color-brand-accent-hover);
   background: var(--color-brand-accent-hover);
-  color: var(--color-accent-ink);
+  color: var(--color-brand-dark);
   text-decoration: none;
 }
 
@@ -169,15 +169,15 @@
 
 .home-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
-  gap: clamp(var(--space-xl), 5vw, var(--space-2xl));
+  gap: clamp(var(--space-2xl), 6vw, var(--space-3xl));
 }
 
 .home-hero__copy h1 {
   max-width: 11ch;
-  font-size: clamp(3.25rem, 5.25vw, 5.25rem);
-  line-height: 0.99;
+  font-size: clamp(3.35rem, 5.6vw, 5.5rem);
+  line-height: 0.96;
 }
 
 .home-hero__lead {
@@ -241,61 +241,126 @@
   font-size: var(--text-sm);
 }
 
-.hero-issue {
+.newsletter-preview {
   min-width: 0;
-  border-block: 3px double var(--color-rule-2);
+  width: 100%;
+  max-width: 760px;
+  justify-self: end;
+  margin: 0;
+}
+
+.newsletter-preview img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-rule);
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
+}
+
+.newsletter-preview figcaption {
+  padding-top: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.issue-sample {
+  border-top: var(--rule-heavy) solid var(--color-ink);
+  padding-block: var(--space-xl) var(--space-2xl);
+  background: var(--color-paper-2);
+}
+
+.issue-sample__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  border-bottom: 1px solid var(--color-rule-2);
+  padding-bottom: var(--space-lg);
+}
+
+.issue-sample__head h2 {
+  max-width: none;
+  font-size: var(--text-section);
+}
+
+.issue-sample__head > div > p {
+  margin-top: var(--space-xs);
+  color: var(--color-ink-2);
+}
+
+.issue-sample__more {
+  max-width: 30ch;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+.issue-sample__row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(140px, 2fr);
+  gap: var(--gap-columns);
+  border-top: 1px solid var(--color-rule);
   padding-block: var(--space-lg);
 }
 
-.hero-issue__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  border-bottom: 1px solid var(--color-rule);
-  padding-bottom: var(--space-md);
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.hero-issue__head time {
-  white-space: nowrap;
-}
-
-.hero-issue__title {
-  max-width: none;
-  margin-block: var(--space-md) var(--space-sm);
-  font-size: clamp(1.65rem, 2.7vw, 2.4rem);
-}
-
-.hero-issue__story {
-  border-top: 1px solid var(--color-rule);
-  padding-block: var(--space-md);
-}
-
-.hero-issue__story--lead {
+.issue-sample__row--lead {
   border-top: 0;
-  padding-top: 0;
+  padding-top: var(--space-xl);
 }
 
-.hero-issue__meta,
+.issue-sample__meta,
 .news-card__meta,
 .edition-story__meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-xs) var(--space-md);
-  color: var(--color-ink-2);
+  color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
-.hero-issue__meta > span:first-child,
+.issue-sample__meta {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.issue-sample__meta span:first-child,
 .news-card__category,
 .story-category {
   color: var(--color-accent);
   text-decoration-color: var(--color-accent);
   text-underline-offset: 0.2em;
+}
+
+.issue-sample__meta span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  white-space: nowrap;
+}
+
+.issue-sample__meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.issue-sample__copy h3 {
+  max-width: 34ch;
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  line-height: 1.12;
+}
+
+.issue-sample__row:not(.issue-sample__row--lead) .issue-sample__copy h3 {
+  font-size: var(--text-title);
+}
+
+.issue-sample__copy p {
+  max-width: 72ch;
+  margin-top: var(--space-sm);
+  color: var(--color-ink-2);
+  line-height: 1.5;
 }
 
 a.news-card__category:hover,
@@ -304,7 +369,6 @@ a.story-category:hover {
   text-decoration-thickness: 2px;
 }
 
-.hero-issue__reading-time,
 .news-card__reading-time,
 .news-card__edition-link {
   display: inline-flex;
@@ -312,34 +376,11 @@ a.story-category:hover {
   gap: var(--space-xs);
 }
 
-.hero-issue__reading-time svg,
 .news-card__reading-time svg,
 .news-card__edition-link svg {
   width: 14px;
   height: 14px;
   color: var(--color-muted);
-}
-
-.hero-issue__story h3 {
-  max-width: none;
-  margin-top: var(--space-xs);
-  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-.hero-issue__story p {
-  margin-top: var(--space-xs);
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-}
-
-.hero-issue__foot {
-  border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-md);
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
 }
 
 .today-edition {
@@ -408,7 +449,7 @@ a.story-category:hover {
   aspect-ratio: 4 / 3;
   border: 1px solid var(--color-rule);
   object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
+  filter: saturate(0.92) contrast(1.04);
 }
 
 .news-card__figure figcaption,
@@ -1324,7 +1365,7 @@ a.story-category:hover {
   max-height: 560px;
   border: 1px solid var(--color-rule);
   object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
+  filter: saturate(0.92) contrast(1.04);
 }
 
 .edition-story__description {
@@ -1428,6 +1469,16 @@ a.story-category:hover {
     max-width: 12ch;
   }
 
+  .issue-sample__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .issue-sample__more {
+    text-align: left;
+  }
+
   .category-subscribe {
     border-top: 1px solid var(--color-rule);
     border-left: 0;
@@ -1508,6 +1559,20 @@ a.story-category:hover {
   .newsletter-form {
     flex-direction: column;
     margin-top: var(--space-lg);
+  }
+
+  .issue-sample__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .issue-sample__meta {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .issue-sample__row--lead {
+    padding-top: var(--space-lg);
   }
 
   .newsletter-form__submit {
