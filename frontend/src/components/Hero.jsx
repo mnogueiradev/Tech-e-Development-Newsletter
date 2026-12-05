@@ -1,32 +1,5 @@
 import { Clock } from 'lucide-react';
-import brandBanner from '../assets/tech-development-newsletter.png';
 import NewsletterForm from './NewsletterForm';
-
-export function HeroIssueContinuation() {
-  return (
-    <section className="hero-issue-continuation" aria-label="Continuação do exemplo de edição">
-      <div className="container hero-issue-continuation__inner">
-        <article className="hero-issue__story">
-          <h2>A grande mudança de arquitetura do servidor Kubernetes</h2>
-          <div className="hero-issue__meta">
-            <span>Cloud &amp; infra</span>
-            <span className="hero-issue__reading-time"><Clock aria-hidden="true" />1 min</span>
-          </div>
-        </article>
-
-        <article className="hero-issue__story">
-          <h2>React 19 lança recursos muito aguardados para compilação otimizada</h2>
-          <div className="hero-issue__meta">
-            <span>Desenvolvimento</span>
-            <span className="hero-issue__reading-time"><Clock aria-hidden="true" />3 min</span>
-          </div>
-        </article>
-
-        <p className="hero-issue__foot">E mais 6 histórias completas na edição…</p>
-      </div>
-    </section>
-  );
-}
 
 export default function Hero() {
   return (
@@ -46,11 +19,6 @@ export default function Hero() {
         </div>
 
         <aside className="hero-issue" aria-labelledby="hero-issue-title">
-          <img
-            className="hero-issue__brand"
-            src={brandBanner}
-            alt="Faixa da Tech & Development Newsletter, com uma caneca de café e símbolos de programação."
-          />
           <header className="hero-issue__head">
             <p>A edição de hoje</p>
             <time>08:00 AM</time>
@@ -68,6 +36,21 @@ export default function Hero() {
               </div>
               <p>Pesquisadores lançaram hoje um modelo com 7B parâmetros que promete rodar localmente com performance inédita.</p>
             </article>
+            <article className="hero-issue__story">
+              <h3>A grande mudança de arquitetura do servidor Kubernetes</h3>
+              <div className="hero-issue__meta">
+                <span>Cloud &amp; infra</span>
+                <span className="hero-issue__reading-time"><Clock aria-hidden="true" />1 min</span>
+              </div>
+            </article>
+            <article className="hero-issue__story">
+              <h3>React 19 lança recursos muito aguardados para compilação otimizada</h3>
+              <div className="hero-issue__meta">
+                <span>Desenvolvimento</span>
+                <span className="hero-issue__reading-time"><Clock aria-hidden="true" />3 min</span>
+              </div>
+            </article>
+            <p className="hero-issue__foot">E mais 6 histórias completas na edição…</p>
           </div>
         </aside>
       </div>

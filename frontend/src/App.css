@@ -247,15 +247,6 @@
   padding-block: var(--space-lg);
 }
 
-.hero-issue__brand {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 1;
-  margin-bottom: var(--space-lg);
-  object-fit: cover;
-}
-
 .hero-issue__head {
   display: flex;
   align-items: center;
@@ -337,14 +328,6 @@ a.story-category:hover {
   line-height: 1.25;
 }
 
-.hero-issue__story h2 {
-  max-width: none;
-  margin-top: var(--space-xs);
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
 .hero-issue__story p {
   margin-top: var(--space-xs);
   color: var(--color-ink-2);
@@ -357,25 +340,6 @@ a.story-category:hover {
   padding-top: var(--space-md);
   color: var(--color-ink-2);
   font-size: var(--text-sm);
-}
-
-.hero-issue-continuation {
-  border-top: 1px solid var(--color-rule);
-  padding-block: var(--space-lg) var(--space-xl);
-}
-
-.hero-issue-continuation__inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--gap-columns);
-}
-
-.hero-issue-continuation .hero-issue__story {
-  border-top: 0;
-}
-
-.hero-issue-continuation .hero-issue__foot {
-  grid-column: 1 / -1;
 }
 
 .today-edition {
@@ -1534,10 +1498,6 @@ a.story-category:hover {
 
   .home-hero__grid {
     gap: var(--space-xl);
-  }
-
-  .hero-issue-continuation__inner {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-hero__copy h1 {

@@ -7,7 +7,7 @@ The locked system for the public newsletter site. Route layouts share these toke
 - Shape of the home page: Index-First
 - Theme: Newsprint, adapted to the existing brand
 - Axes: dark/grotesk-sans/warm · posture: restrained
-- Hero signature: the nine-story issue preview with the supplied Tech & Development identity banner.
+- Hero signature: the nine-story issue preview, with its three sample stories together in the hero.
 
 ## Tokens
 `src/tokens.css` is the source of truth. The brand values remain unchanged:
