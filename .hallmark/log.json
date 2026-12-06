@@ -1,6 +1,32 @@
 [
  {
   "shape": "Newsletter landing",
+  "theme": "brand-derived dark editorial",
+  "axes": "dark/grotesk-sans/warm",
+  "hero": "Counter",
+  "nav": "masthead",
+  "footer": "colophon",
+  "imagery": "user-supplied coffee-code mark; no issue screenshot in hero; natural-color API images",
+  "photos": [],
+  "entry": "subscribe",
+  "fingerprint": "techndevn-newsletter-dark-counter-20261206",
+  "sections": [
+   "text and subscription form in hero",
+   "Example issue rows",
+   "Today edition feed",
+   "Editions and category routes",
+   "Footer"
+  ],
+  "signature": "the supplied coffee-code mark and nine-story daily newsletter",
+  "waived": [],
+  "prompt": "Dark editorial newsletter; remove issue screenshot from hero",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "date": "2026-12-06"
+ },
+ {
+  "shape": "Newsletter landing",
   "theme": "editorial",
   "axes": "light/grotesk-sans/warm",
   "hero": "Stage",

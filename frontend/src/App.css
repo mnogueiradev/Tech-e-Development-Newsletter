@@ -591,6 +591,7 @@ a.story-category:hover {
 .skeleton-news-card__line {
   display: block;
   height: 14px;
+  color: var(--color-ink);
   background: var(--color-paper-3);
 }
 
