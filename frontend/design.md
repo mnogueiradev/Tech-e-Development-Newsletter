@@ -1,18 +1,18 @@
 # Design: Techndevn newsletter
 
-The public newsletter site shares a warm editorial system while keeping its existing routes, article feed and signup behavior.
+The public newsletter site uses a dark editorial system while keeping its routes, article feed and signup behavior.
 
 ## System
-- Genre: editorial
+- Genre: atmospheric
 - Shape: Newsletter landing
-- Theme: Editorial, adapted to the Techndevn brand
-- Axes: light/grotesk-sans/warm · restrained
-- Hero signature: the supplied issue screenshot shown beside the signup form.
+- Theme: brand-derived dark editorial, by user request
+- Axes: dark/grotesk-sans/warm · restrained
+- Hero signature: the nine-story promise and the signup action, without the newsletter screenshot.
 
 ## Tokens
-`src/tokens.css` is the source of truth. Existing brand colors and faces remain available: charcoal ink, amber, Manrope and Inter. Warm paper and legible ink tokens create the light surface.
+`src/tokens.css` is the source of truth. The dark charcoal canvas, warm ivory text and softened amber preserve the brand palette. Manrope and Inter remain the display and body faces.
 
-Controls stay square with an amber primary action and a dark visible focus ring. Article images stay in natural color. Rules and spacing carry the hierarchy instead of rounded cards or decorative gradients.
+Controls stay square with an amber primary action and a visible amber focus ring. Article images stay in natural color. Rules and spacing carry the hierarchy instead of rounded cards or decorative gradients.
 
 ## Motion
 The page stays still; feedback is limited to control states and existing loading behavior. Reduced motion collapses animations and transitions immediately.

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import brandMark from '../../assets/techndevn-mark.png';
+import brandMark from '../../assets/techndevn-mark-on-dark.png';
 
 export default function SiteHeader() {
   const { pathname } = useLocation();

@@ -30,8 +30,8 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 24%, var(--color-clear));
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 :focus-visible {

@@ -1,23 +1,23 @@
-/* Hallmark · Editorial adapted to the Techndevn brand · v2.0.0 */
+/* Hallmark · brand-derived dark editorial · charcoal/amber · v2.0.0 */
 @theme {
-  --color-brand-dark: #0F1115;
-  --color-brand-card: #16181D;
-  --color-brand-border: #2A2F3D;
-  --color-brand-text: #F5F7FA;
-  --color-brand-muted: #A1A8B3;
-  --color-brand-accent: #F59E0B;
-  --color-brand-accent-hover: #D97706;
-  --color-brand-accent-ink: var(--color-brand-dark);
-  --color-brand-paper: #F5F1E8;
-  --color-brand-paper-white: #FFFEFA;
-  --color-brand-paper-shade: #EBE5DA;
-  --color-brand-ink-soft: #444B51;
-  --color-brand-ink-muted: #5C625F;
-  --color-brand-rule: #D8D1C4;
-  --color-brand-rule-strong: #8C8478;
-  --color-brand-accent-readable: #805000;
-  --color-error: #A93631;
-  --color-success: #34744C;
+  --color-brand-dark: oklch(15% 0.009 76);
+  --color-brand-card: oklch(20% 0.01 76);
+  --color-brand-border: oklch(30% 0.01 76);
+  --color-brand-text: oklch(93% 0.012 76);
+  --color-brand-muted: oklch(72% 0.014 76);
+  --color-brand-accent: oklch(78% 0.15 76);
+  --color-brand-accent-hover: oklch(83% 0.135 76);
+  --color-brand-accent-ink: oklch(15% 0.009 76);
+  --color-brand-paper: oklch(15% 0.009 76);
+  --color-brand-paper-white: oklch(19% 0.009 76);
+  --color-brand-paper-shade: oklch(23% 0.01 76);
+  --color-brand-ink-soft: oklch(84% 0.014 76);
+  --color-brand-ink-muted: oklch(72% 0.014 76);
+  --color-brand-rule: oklch(30% 0.009 76);
+  --color-brand-rule-strong: oklch(49% 0.013 76);
+  --color-brand-accent-readable: oklch(79% 0.15 76);
+  --color-error: oklch(72% 0.16 28);
+  --color-success: oklch(76% 0.12 150);
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -41,18 +41,18 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --color-paper: var(--color-brand-paper);
   --color-paper-2: var(--color-brand-paper-white);
   --color-paper-3: var(--color-brand-paper-shade);
-  --color-ink: var(--color-brand-dark);
+  --color-ink: var(--color-brand-text);
   --color-ink-2: var(--color-brand-ink-soft);
   --color-muted: var(--color-brand-ink-muted);
   --color-rule: var(--color-brand-rule);
   --color-rule-2: var(--color-brand-rule-strong);
   --color-accent: var(--color-brand-accent-readable);
-  --color-accent-ink: var(--color-brand-paper-white);
-  --color-focus: var(--color-brand-dark);
+  --color-accent-ink: var(--color-brand-accent-ink);
+  --color-focus: var(--color-brand-accent);
   --color-control-edge: var(--color-brand-rule-strong);
   --color-clear: transparent;
 

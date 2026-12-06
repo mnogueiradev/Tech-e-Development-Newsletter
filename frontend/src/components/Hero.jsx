@@ -1,5 +1,4 @@
 import { Clock } from 'lucide-react';
-import issuePreview from '../assets/newsletter-preview.png';
 import NewsletterForm from './NewsletterForm';
 
 export function IssueSample() {
@@ -60,24 +59,13 @@ export default function Hero() {
           <p className="home-hero__lead">
             5 min para devs, IA e líderes antes do mercado abrir.
           </p>
-
+        </div>
+        <div className="home-hero__signup">
           <NewsletterForm />
-
           <p className="home-hero__promise">
             Enviada de segunda a segunda. Sem spam. Cancele quando quiser.
           </p>
         </div>
-
-        <figure className="newsletter-preview" data-kind="product">
-          <img
-            src={issuePreview}
-            alt="Recorte de uma edição da newsletter, com uma matéria sobre bateria de ferro e tecnologia no Brasil."
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <figcaption>Trecho de uma edição da newsletter.</figcaption>
-        </figure>
       </div>
     </section>
   );

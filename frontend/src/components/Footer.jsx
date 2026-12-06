@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import brandMark from '../assets/techndevn-mark.png';
+import brandMark from '../assets/techndevn-mark-on-dark.png';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

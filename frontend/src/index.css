@@ -1,8 +1,8 @@
-/* Hallmark · shape: Newsletter landing · genre: editorial · theme: Editorial (deal 2/3, seed portuguese-technology-newsletter-authentic-dc58·13ade86d·2026-12-05·r0) · redesign: full
- * draw: b4cf7b · hero: Stage · nav: masthead · footer: index columns · imagery: supplied issue screenshot and API photos · signature: the project issue preview
- * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: designed for 1280 × 800 · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, the supplied issue image could pull focus from signup; the five-to-seven split keeps the form first */
-/* Hallmark · dropped "Leitura de x min" · 46a names the estimate derived from article count */
+/* Hallmark · shape: Newsletter landing · genre: atmospheric · theme: brand-derived dark editorial (by request) · redesign: full
+ * hero: Counter · nav: masthead · footer: colophon · imagery: supplied coffee-code mark; no issue screenshot in the hero; API article images · signature: the nine-story daily newsletter
+ * axes: dark/grotesk-sans/warm · posture: restrained · contrast: checked · fold: designed for 1280 × 800 · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, a split hero can echo the previous stage; the action now carries the second column and the actual issue rows lead the next section */
+/* Hallmark · dropped the newsletter screenshot and caption from the hero · user asked to remove the print */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css";
