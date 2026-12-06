@@ -1,3 +1,5 @@
+const { deduplicateNews } = require('../discovery/newsDeduplicator');
+
 class DashboardService {
     constructor(pool) {
         this.pool = pool;
@@ -61,10 +63,10 @@ class DashboardService {
                      FROM news_v2 n 
                      LEFT JOIN news_sources s ON n.source_id = s.id 
                      WHERE n.collection_date >= ? 
-                     ORDER BY n.score DESC LIMIT 5`,
+                     ORDER BY n.score DESC, n.collection_date DESC, n.id DESC LIMIT 50`,
                     [startOfTodayStr]
                 );
-                topNews = topRows;
+                topNews = deduplicateNews(topRows.map(item => ({ ...item, publication_date: item.created_at }))).slice(0, 5);
             } catch (e) {
                 console.error("Top News Error:", e);
             }
@@ -75,12 +77,13 @@ class DashboardService {
             // Pega as 3 últimas notícias inseridas
             try {
                 const [recentNewsRows] = await this.pool.execute(
-                    `SELECT n.title, s.name as source, n.collection_date 
+                    `SELECT n.id, n.title, n.original_link, s.name as source, n.collection_date 
                      FROM news_v2 n 
                      LEFT JOIN news_sources s ON n.source_id = s.id 
-                     ORDER BY n.collection_date DESC LIMIT 3`
+                     ORDER BY n.collection_date DESC, n.id DESC LIMIT 30`
                 );
-                recentActivity.push(...recentNewsRows.map(n => ({
+                const uniqueRecentNews = deduplicateNews(recentNewsRows.map(item => ({ ...item, publication_date: item.collection_date }))).slice(0, 3);
+                recentActivity.push(...uniqueRecentNews.map(n => ({
                     id: Math.random().toString(),
                     type: 'news_added',
                     message: `Notícia coletada de ${n.source || 'Desconhecida'}: ${n.title.substring(0, 30)}...`,

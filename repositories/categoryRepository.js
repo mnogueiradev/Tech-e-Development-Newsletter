@@ -1,4 +1,5 @@
 const { classifyArticle } = require('../services/categoryClassifier');
+const { deduplicateNews } = require('../services/discovery/newsDeduplicator');
 
 class CategoryRepository {
     constructor(pool) {
@@ -155,21 +156,39 @@ class CategoryRepository {
                 }
             }
 
-            const totalPages = Math.max(1, Math.ceil(total / limit));
-
-            const dataQuery = `
-                SELECT n.id, n.title, n.description, n.full_content as content, n.original_link, n.main_image, n.category, 
-                       n.publication_date as published_at, s.name as source_name, n.score,
-                       es.edition_date, DATE_FORMAT(es.edition_date, '%Y-%m-%d') as edition_slug
+            const [candidates] = await this.pool.query(
+                `SELECT n.id, n.title, n.original_link, n.publication_date AS published_at, n.score
                  FROM news_v2 n
-                 LEFT JOIN news_sources s ON n.source_id = s.id
-                 LEFT JOIN edition_selections es ON es.news_id = n.id
                  ${currentWhere}
-                 ORDER BY ${orderBy}
-                 LIMIT ${Number(limit)} OFFSET ${Number(offset)}
-            `;
+                 ORDER BY ${orderBy}, n.id DESC`,
+                currentParams
+            );
+            const uniqueCandidates = deduplicateNews(candidates);
+            total = uniqueCandidates.length;
+            const totalPages = Math.max(1, Math.ceil(total / limit));
+            const pageCandidates = uniqueCandidates.slice(offset, offset + Number(limit));
+            const ids = pageCandidates.map(item => Number(item.id));
+            let news = [];
 
-            const [news] = await this.pool.query(dataQuery, currentParams);
+            if (ids.length > 0) {
+                const placeholders = ids.map(() => '?').join(', ');
+                const [rows] = await this.pool.query(
+                    `SELECT n.id, n.title, n.description, n.full_content AS content, n.original_link, n.main_image, n.category,
+                            n.publication_date AS published_at, s.name AS source_name, n.score,
+                            es.edition_date, DATE_FORMAT(es.edition_date, '%Y-%m-%d') AS edition_slug
+                     FROM news_v2 n
+                     LEFT JOIN news_sources s ON n.source_id = s.id
+                     LEFT JOIN (
+                         SELECT news_id, MAX(edition_date) AS edition_date
+                         FROM edition_selections
+                         GROUP BY news_id
+                     ) es ON es.news_id = n.id
+                     WHERE n.id IN (${placeholders})`,
+                    ids
+                );
+                const rowsById = new Map(rows.map(item => [Number(item.id), item]));
+                news = pageCandidates.map(item => rowsById.get(Number(item.id))).filter(Boolean);
+            }
 
             const formattedNews = news.map(item => {
                 const words = ((item.title || '') + ' ' + (item.description || '') + ' ' + (item.content || '')).split(/\s+/).length;
@@ -199,27 +218,27 @@ class CategoryRepository {
     async getSidebarData(slug) {
         try {
             // 1. Top 5 notícias da categoria
-            const [topNews] = await this.pool.query(
+            const [topNewsRows] = await this.pool.query(
                 `SELECT n.id, n.title, n.original_link, n.score, n.publication_date as published_at, s.name as source_name
                  FROM news_v2 n
                  LEFT JOIN news_sources s ON n.source_id = s.id
                  WHERE n.status != 'rejeitada' AND (LOWER(n.category) = ? OR LOWER(n.title) LIKE ?)
-                 ORDER BY n.score DESC
-                 LIMIT 5`,
+                 ORDER BY n.score DESC, n.publication_date DESC, n.id DESC
+                 LIMIT 100`,
                 [slug.toLowerCase(), `%${slug}%`]
             );
 
-            let finalTopNews = topNews;
+            let finalTopNews = deduplicateNews(topNewsRows).slice(0, 5);
             if (finalTopNews.length === 0) {
                 const [fallbackTop] = await this.pool.query(
                     `SELECT n.id, n.title, n.original_link, n.score, n.publication_date as published_at, s.name as source_name
                      FROM news_v2 n
                      LEFT JOIN news_sources s ON n.source_id = s.id
                      WHERE n.status != 'rejeitada'
-                     ORDER BY n.score DESC
-                     LIMIT 5`
+                     ORDER BY n.score DESC, n.publication_date DESC, n.id DESC
+                     LIMIT 100`
                 );
-                finalTopNews = fallbackTop;
+                finalTopNews = deduplicateNews(fallbackTop).slice(0, 5);
             }
 
             // 2. Edições recentes

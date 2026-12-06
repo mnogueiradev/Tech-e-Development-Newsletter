@@ -7,6 +7,7 @@ const { classifyAdvertisement } = require('../adDetector');
 const { isLegacyNews } = require('../editorial/legacyNewsPolicy');
 const { isTechnologyNews } = require('../technologyNewsFilter');
 const { extractPersonEntities } = require('./personDetector');
+const { areDuplicateNews } = require('../discovery/newsDeduplicator');
 
 class SelectionEngine {
     constructor(pool) {
@@ -176,6 +177,10 @@ class SelectionEngine {
                 stats.excludedByCategory++;
                 continue;
             }
+            if (validItems.some(selected => areDuplicateNews(item, selected))) {
+                stats.excludedAsDuplicate++;
+                continue;
+            }
             const people = extractPersonEntities(item);
             if (people.some(person => selectedPeople.has(person.key))) {
                 stats.excludedByPerson++;
@@ -220,6 +225,10 @@ class SelectionEngine {
                 stats.excludedByCategory++;
                 return;
             }
+            if (validItems.some(selected => areDuplicateNews(news, selected))) {
+                stats.excludedAsDuplicate++;
+                return;
+            }
 
             rankedCandidates.push({ news: { ...news }, score: Number(news.score || 0), originalPosition });
         });
@@ -240,6 +249,10 @@ class SelectionEngine {
                 if (items.length >= requestedCount) break;
                 const id = Number(candidate.news?.id || candidate.news?.news_id);
                 if (Number.isFinite(id) && completedIds.has(id)) continue;
+                if (items.some(selected => areDuplicateNews(candidate.news, selected))) {
+                    stats.excludedAsDuplicate++;
+                    continue;
+                }
                 const people = extractPersonEntities(candidate.news);
                 if (people.some(person => completedPeople.has(person.key))) {
                     stats.excludedByPerson++;

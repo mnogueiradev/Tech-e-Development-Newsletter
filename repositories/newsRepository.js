@@ -1,5 +1,6 @@
 const { isLegacyNews, legacyNewsSql, isMissingDiscoveryTable } = require('../services/editorial/legacyNewsPolicy');
 const { isTechnologyNews } = require('../services/technologyNewsFilter');
+const { deduplicateNews } = require('../services/discovery/newsDeduplicator');
 
 class NewsRepository {
     constructor(pool) {
@@ -108,10 +109,10 @@ class NewsRepository {
                 if (!isMissingDiscoveryTable(error)) throw error;
                 [rows] = await this.pool.execute(query(false), excludedIds);
             }
-            const technologyNews = rows.filter(row => isLegacyNews(row) && isTechnologyNews(row));
+            const technologyNews = deduplicateNews(rows.filter(row => isLegacyNews(row) && isTechnologyNews(row)));
             console.log(
                 `[NewsRepo] Candidatas tecnológicas: ${technologyNews.length}/${rows.length}; ` +
-                `${rows.length - technologyNews.length} excluída(s) pelo filtro de conteúdo/origem.`
+                `${rows.length - technologyNews.length} excluída(s) por conteúdo, origem ou duplicidade.`
             );
 
             // Oversample before filtering so older off-topic records do not crowd out technology news.

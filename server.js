@@ -530,20 +530,22 @@ app.get('/api/public/editions', async (req, res) => {
 
 app.get('/api/public/editions/:slug', async (req, res) => {
     try {
+        const { deduplicateNews } = require('./services/discovery/newsDeduplicator');
         const [editions] = await pool.execute('SELECT * FROM editions WHERE slug = ?', [req.params.slug]);
         if (editions.length === 0) return res.status(404).json({ error: 'Edição não encontrada.' });
         
         const edition = editions[0];
         
-        const [items] = await pool.execute(`
+        const [editionItems] = await pool.execute(`
             SELECT n.id, n.title, n.description, s.name as source_name, n.original_link, 
-                   n.main_image, es.position, n.category, n.score
+                   n.main_image, es.position, n.category, n.score, n.publication_date
             FROM edition_selections es
             JOIN news_v2 n ON es.news_id = n.id
             LEFT JOIN news_sources s ON n.source_id = s.id
             WHERE es.edition_date = ?
             ORDER BY es.position ASC
         `, [edition.edition_date]);
+        const items = deduplicateNews(editionItems);
         
         res.json({ edition, items });
     } catch (err) {
