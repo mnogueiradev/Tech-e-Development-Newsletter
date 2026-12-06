@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import brandMark from '../../assets/techndevn-mark.png';
 
 export default function SiteHeader() {
   const { pathname } = useLocation();
@@ -9,7 +10,8 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link to="/" className="site-brand" aria-label="Techndevn, início">
-          Techndevn
+          <img className="site-brand__mark" src={brandMark} alt="" aria-hidden="true" />
+          <span>Techndevn</span>
         </Link>
         <nav className="site-nav" aria-label="Navegação principal">
           <Link to="/edicoes" aria-current={onEditions ? 'page' : undefined}>

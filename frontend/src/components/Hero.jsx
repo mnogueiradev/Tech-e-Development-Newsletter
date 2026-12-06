@@ -64,7 +64,7 @@ export default function Hero() {
           <NewsletterForm />
 
           <p className="home-hero__promise">
-            Enviada de segunda a sexta. Sem spam. Cancele quando quiser.
+            Enviada de segunda a segunda. Sem spam. Cancele quando quiser.
           </p>
         </div>
 

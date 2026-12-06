@@ -29,6 +29,9 @@
 
 .site-brand,
 .site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -37,6 +40,18 @@
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.site-brand__mark {
+  display: block;
+  width: 1.5em;
+  aspect-ratio: 1;
+  flex: none;
+  object-fit: contain;
+}
+
+.site-footer__brand .site-brand__mark {
+  width: clamp(2.5rem, 4vw, 3.75rem);
 }
 
 .site-nav,
