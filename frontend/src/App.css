@@ -1731,3 +1731,43 @@ a.story-category:hover {
     font-size: var(--text-md);
   }
 }
+
+.site-header__inner {
+  min-height: 88px;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-block: var(--space-md);
+}
+
+.site-nav {
+  width: auto;
+  justify-content: flex-end;
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 42rem) {
+  .site-header__inner {
+    min-height: 72px;
+    gap: var(--space-sm);
+  }
+
+  .site-brand {
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+  }
+
+  .site-nav {
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 26rem) {
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+}
