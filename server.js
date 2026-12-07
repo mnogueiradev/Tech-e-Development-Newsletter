@@ -210,17 +210,18 @@ app.post('/subscribe', subscribeLimiter, async (req, res) => {
         return res.status(400).json({ error: 'Confirme a verificação de segurança antes de se inscrever.' });
     }
 
-    if (!process.env.TURNSTILE_SECRET_KEY) {
-        console.error('[TURNSTILE] TURNSTILE_SECRET_KEY não configurada.');
+    const turnstileSecret = process.env.TURNSTILE_SECRET || process.env.TURNSTILE_SECRET_KEY;
+    if (!turnstileSecret) {
+        console.error('[TURNSTILE] TURNSTILE_SECRET não configurada.');
         return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
     }
 
-    const allowedTurnstileHostnames = (process.env.TURNSTILE_ALLOWED_HOSTNAMES || '')
+    const allowedTurnstileHostnames = (process.env.TURNSTILE_HOSTNAMES || process.env.TURNSTILE_ALLOWED_HOSTNAMES || '')
         .split(',')
         .map(hostname => hostname.trim().toLowerCase())
         .filter(Boolean);
     if (allowedTurnstileHostnames.length === 0) {
-        console.error('[TURNSTILE] TURNSTILE_ALLOWED_HOSTNAMES não configurada.');
+        console.error('[TURNSTILE] TURNSTILE_HOSTNAMES não configurada.');
         return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
     }
 
@@ -229,7 +230,7 @@ app.post('/subscribe', subscribeLimiter, async (req, res) => {
         const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ secret: process.env.TURNSTILE_SECRET_KEY, response: turnstileToken }),
+            body: JSON.stringify({ secret: turnstileSecret, response: turnstileToken }),
             signal: AbortSignal.timeout(5000)
         });
 
