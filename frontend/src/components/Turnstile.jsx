@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAGkfBhEVABg80GJ7';
 
 export default function Turnstile({ onToken }) {
   const containerRef = useRef(null);

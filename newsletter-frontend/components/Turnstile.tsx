@@ -24,7 +24,7 @@ declare global {
 
 export default function Turnstile({ onToken }: { onToken: (token: string) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGkfBhEVABg80GJ7";
 
   useEffect(() => {
     if (!siteKey) return;
