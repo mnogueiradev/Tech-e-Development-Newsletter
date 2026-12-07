@@ -239,6 +239,11 @@
   flex: 1;
 }
 
+.newsletter-form > .turnstile-widget,
+.category-subscribe__form > .turnstile-widget {
+  max-width: 100%;
+}
+
 .newsletter-form__input,
 .category-subscribe__form input {
   display: block;

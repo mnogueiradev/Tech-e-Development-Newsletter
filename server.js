@@ -199,16 +199,60 @@ app.get('/api', (req, res) => {
 });
 
 app.post('/subscribe', subscribeLimiter, async (req, res) => {
-    console.log("🧠 BODY COMPLETO:", req.body);
-
-    const { email, timezone, topic } = req.body;
-
-    console.log("📩 Novo subscribe:", email);
+    const { email, timezone, topic, turnstileToken } = req.body;
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email)) {
         return res.status(400).json({ error: 'Email inválido.' });
     }
+
+    if (typeof turnstileToken !== 'string' || turnstileToken.length === 0 || turnstileToken.length > 2048) {
+        return res.status(400).json({ error: 'Confirme a verificação de segurança antes de se inscrever.' });
+    }
+
+    if (!process.env.TURNSTILE_SECRET_KEY) {
+        console.error('[TURNSTILE] TURNSTILE_SECRET_KEY não configurada.');
+        return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
+    }
+
+    const allowedTurnstileHostnames = (process.env.TURNSTILE_ALLOWED_HOSTNAMES || '')
+        .split(',')
+        .map(hostname => hostname.trim().toLowerCase())
+        .filter(Boolean);
+    if (allowedTurnstileHostnames.length === 0) {
+        console.error('[TURNSTILE] TURNSTILE_ALLOWED_HOSTNAMES não configurada.');
+        return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
+    }
+
+    let turnstileResult;
+    try {
+        const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ secret: process.env.TURNSTILE_SECRET_KEY, response: turnstileToken }),
+            signal: AbortSignal.timeout(5000)
+        });
+
+        if (!response.ok) {
+            console.error(`[TURNSTILE] Siteverify respondeu HTTP ${response.status}.`);
+            return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
+        }
+
+        turnstileResult = await response.json();
+    } catch (err) {
+        console.error('[TURNSTILE] Falha ao validar token:', err.message);
+        return res.status(503).json({ error: 'Verificação de segurança indisponível. Tente novamente mais tarde.' });
+    }
+
+    if (
+        turnstileResult?.success !== true ||
+        turnstileResult.action !== 'newsletter_signup' ||
+        !allowedTurnstileHostnames.includes(String(turnstileResult.hostname || '').toLowerCase())
+    ) {
+        return res.status(400).json({ error: 'Verificação de segurança inválida. Faça a verificação novamente.' });
+    }
+
+    console.log("📩 Novo subscribe:", email);
 
     const userTZ = timezone || 'America/Sao_Paulo';
     const userTopic = topic || 'tecnologia';

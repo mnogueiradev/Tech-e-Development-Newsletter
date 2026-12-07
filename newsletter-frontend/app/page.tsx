@@ -2,12 +2,15 @@
 
 import { useState, FormEvent } from "react";
 import { SUBSCRIBE_URL } from "../lib/api";
+import Turnstile from "../components/Turnstile";
 
 export default function Home() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   // Validação simples de email
   function isValidEmail(value: string): boolean {
@@ -29,6 +32,11 @@ export default function Home() {
       return;
     }
 
+    if (!turnstileToken) {
+      setError("Confirme a verificação da Cloudflare antes de se inscrever.");
+      return;
+    }
+
     setLoading(true);
     setSuccess(false);
 
@@ -36,7 +44,7 @@ export default function Home() {
       const res = await fetch(SUBSCRIBE_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, turnstileToken }),
       });
 
       const data = await res.json();
@@ -54,6 +62,8 @@ export default function Home() {
       setError("Erro de conexão. Tente novamente.");
     } finally {
       setLoading(false);
+      setTurnstileToken("");
+      setTurnstileKey((key) => key + 1);
     }
   }
 
@@ -85,10 +95,12 @@ export default function Home() {
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition disabled:opacity-50"
             />
           </div>
+
+          <Turnstile key={turnstileKey} onToken={setTurnstileToken} />
           
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !turnstileToken}
             className="w-full py-3 px-6 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg shadow-lg hover:from-purple-700 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (

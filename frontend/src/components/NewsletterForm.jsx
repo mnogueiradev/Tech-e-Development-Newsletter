@@ -1,18 +1,25 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import api from '../services/api';
+import Turnstile from './Turnstile';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
+    if (!turnstileToken) {
+      toast.error('Confirme a verificação da Cloudflare antes de se inscrever.');
+      return;
+    }
 
     setLoading(true);
     try {
-      await api.post('/subscribe', { email });
+      await api.post('/subscribe', { email, turnstileToken });
       toast.success('Inscrição confirmada com sucesso!');
       setEmail('');
     } catch (error) {
@@ -21,6 +28,8 @@ export default function NewsletterForm() {
       );
     } finally {
       setLoading(false);
+      setTurnstileToken('');
+      setTurnstileKey((key) => key + 1);
     }
   };
 
@@ -46,9 +55,10 @@ export default function NewsletterForm() {
           disabled={loading}
         />
       </div>
+      <Turnstile key={turnstileKey} onToken={setTurnstileToken} />
       <button
         type="submit"
-        disabled={loading}
+        disabled={loading || !turnstileToken}
         className="button-primary newsletter-form__submit"
       >
         {loading ? 'Inscrevendo...' : 'Receber gratuitamente'}

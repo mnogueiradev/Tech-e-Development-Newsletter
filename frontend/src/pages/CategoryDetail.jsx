@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../services/api';
+import Turnstile from '../components/Turnstile';
 import Footer from '../components/Footer';
 import SiteHeader from '../components/layout/SiteHeader';
 import NewsCard from '../components/NewsCard';
@@ -42,6 +43,8 @@ export default function CategoryDetail() {
 
   const [subscribeEmail, setSubscribeEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   useEffect(() => {
     const fetchCategoryData = async () => {
@@ -79,12 +82,17 @@ export default function CategoryDetail() {
   const handleSubscribe = async (e) => {
     e.preventDefault();
     if (!subscribeEmail) return;
+    if (!turnstileToken) {
+      toast.error('Confirme a verificação da Cloudflare antes de se inscrever.');
+      return;
+    }
 
     try {
       setSubmitting(true);
       await api.post('/subscribe', {
         email: subscribeEmail,
-        topic: slug || 'tecnologia'
+        topic: slug || 'tecnologia',
+        turnstileToken
       });
       toast.success('Inscrição realizada com sucesso! Verifique seu e-mail.');
       setSubscribeEmail('');
@@ -94,6 +102,8 @@ export default function CategoryDetail() {
       toast.error(errorMsg);
     } finally {
       setSubmitting(false);
+      setTurnstileToken('');
+      setTurnstileKey((key) => key + 1);
     }
   };
 
@@ -211,7 +221,8 @@ export default function CategoryDetail() {
                 required
                 disabled={submitting}
               />
-              <button type="submit" className="button-primary" disabled={submitting}>
+              <Turnstile key={turnstileKey} onToken={setTurnstileToken} />
+              <button type="submit" className="button-primary" disabled={submitting || !turnstileToken}>
                 {submitting ? 'Inscrevendo...' : 'Assinar Hub Grátis'}
               </button>
             </form>
