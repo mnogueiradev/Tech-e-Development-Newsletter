@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   other: {
-    "business-profile-verification": "EJwT0m7aW4A77P8blNjjWL_NQarxpWBLUtJxf3iYGZM",
+    "business-profile-verification": "ZducgLNy56azF-Y0hpMZW4ITgLByDmNxwFWU1-m4WUc",
   },
   title: "Techndevn — Receba as principais notícias de tecnologia",
   description:
