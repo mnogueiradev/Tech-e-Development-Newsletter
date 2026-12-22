@@ -660,6 +660,12 @@ a.story-category:hover {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
 }
 
+.site-footer__identity {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
+}
+
 .site-footer__nav {
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -683,38 +689,40 @@ a.story-category:hover {
 }
 
 .site-footer__socials {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.site-footer__socials > span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.site-footer__social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .site-footer__socials a {
   display: inline-flex;
+  min-width: 44px;
   min-height: 44px;
   align-items: center;
-  gap: var(--space-xs);
-  border: 1px solid var(--color-rule-2);
-  padding-inline: var(--space-md);
-  color: var(--color-ink-2);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  justify-content: center;
+  color: var(--color-ink);
   text-decoration: none;
-  transition: color var(--dur-micro) ease-out, border-color var(--dur-micro) ease-out, background-color var(--dur-micro) ease-out;
-}
-
-.site-footer__socials a svg {
-  color: var(--color-accent);
+  transition: color var(--dur-micro) ease-out;
 }
 
 .site-footer__socials a:hover,
 .site-footer__socials a:focus-visible {
-  border-color: var(--color-accent);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 .site-footer__socials a:active {
-  background: var(--color-paper-3);
+  opacity: 0.75;
 }
 
 .page-main {
