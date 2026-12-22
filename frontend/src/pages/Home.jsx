@@ -12,7 +12,7 @@ export default function Home() {
         <IssueSample />
         <TodayEdition />
       </main>
-      <Footer />
+      <Footer showSocials />
     </div>
   );
 }

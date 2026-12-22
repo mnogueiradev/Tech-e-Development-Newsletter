@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import brandMark from '../assets/techndevn-mark-on-dark.png';
 
-export default function Footer() {
+export default function Footer({ showSocials = false }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -16,6 +16,8 @@ export default function Footer() {
             <Link to="/">Início</Link>
             <Link to="/edicoes">Arquivo de edições</Link>
             <Link to="/categoria">Categorias</Link>
+            {showSocials && <a href="https://www.linkedin.com/in/matheus-nogueira-038281267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+            {showSocials && <a href="https://www.instagram.com/techndevn.news/" target="_blank" rel="noopener noreferrer">Instagram</a>}
           </nav>
         </div>
         <p className="site-footer__legal">
